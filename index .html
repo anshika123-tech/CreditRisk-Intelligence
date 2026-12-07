@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loan Risk Check</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div>
+<main>
+  <header>
+    <h1>Will this loan be repaid?</h1>
+    <p>Enter the applicant's details. The model estimates the chance of default and compares it with your cut-off.</p>
+  </header>
+
+  <div class="grid">
+    <section class="card">
+      <div class="presets"><span>Try an example:</span>
+        <button class="chip" data-p="low">Steady homeowner</button>
+        <button class="chip" data-p="mid">Renter, personal loan</button>
+        <button class="chip" data-p="high">Stretched borrower</button>
+      </div>
+
+      <div class="fields">
+        <div><label for="age">Age</label><input id="age" type="number" min="18" max="100" value="38"></div>
+        <div><label for="inc">Yearly income</label><input id="inc" type="number" min="1" value="85000"></div>
+        <div><label for="home">Home ownership</label>
+          <select id="home"><option>RENT</option><option>OWN</option><option selected>MORTGAGE</option><option>OTHER</option></select></div>
+        <div><label for="intent">Loan purpose</label>
+          <select id="intent"><option>EDUCATION</option><option>MEDICAL</option><option>VENTURE</option><option>PERSONAL</option><option>DEBTCONSOLIDATION</option><option selected>HOMEIMPROVEMENT</option></select></div>
+        <div class="full"><label for="emp">Years in current job <b id="empV">10</b></label><input id="emp" type="range" min="0" max="40" step="1" value="10"></div>
+        <div><label for="amt">Loan amount</label><input id="amt" type="number" min="1" value="8000"></div>
+        <div><label for="rate">Interest rate <b id="rateV">7.5%</b></label><input id="rate" type="range" min="0" max="30" step="0.1" value="7.5"></div>
+        <div class="full"><label>Loan grade</label><div class="seg" id="grade"></div></div>
+        <div><label>Defaulted before?</label>
+          <div class="seg" id="dflt"><button data-v="N" class="on">No</button><button data-v="Y">Yes</button></div></div>
+        <div><label for="hist">Credit history (years)</label><input id="hist" type="number" min="0" value="12"></div>
+        <div class="full"><div class="calc"><span>Loan as share of income</span><strong id="pi">9%</strong></div></div>
+      </div>
+
+      <button class="go" id="go">Check risk</button>
+      <div class="err" id="err" role="alert"></div>
+    </section>
+
+    <section class="card result" id="res" aria-live="polite">
+      <svg class="gauge" viewBox="0 0 240 150" aria-hidden="true">
+        <path class="track" pathLength="100" d="M20 120 A100 100 0 0 1 220 120"/>
+        <path class="fill" id="fill" pathLength="100" d="M20 120 A100 100 0 0 1 220 120"/>
+        <line class="tick" id="tick"/>
+        <text class="tl" id="tl" text-anchor="middle">cut-off</text>
+      </svg>
+      <div class="pct"><span id="num">--</span><small>%</small></div>
+      <div class="verdict" id="verdict">Waiting for details</div>
+      <p class="why" id="why">Press "Check risk" to see the chance of default.</p>
+      <div class="hist" id="hist2"></div>
+    </section>
+  </div>
+</main>
+<script src="/static/script.js"></script>
+</body>
+</html>
