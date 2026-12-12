@@ -5,4 +5,8 @@ pandas
 numpy
 joblib
 scikit-learn==1.6.1
+<<<<<<< HEAD
 xgboost
+=======
+xgboost
+>>>>>>> 6e4081dabe839226c6ef22f1fe55dd575c590e41
